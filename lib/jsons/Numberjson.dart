@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:http/http.dart' as http;
 
@@ -10,7 +10,7 @@ class Numberjson{
 
   Future<Numbers> number() async {
     var url = Uri.parse(
-        'http://miracocopepsi.com/admin/mayur/coc/office/janvi/kidspreschool/json/numbers.json');
+        'https://devignit.com/kidspreschool/json/numbers.json');
     var response = await http.get(url);
     print('Response status: ${response.statusCode}');
     print('Response body: ${response.body}');

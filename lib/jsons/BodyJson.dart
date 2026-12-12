@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:http/http.dart' as http;
 
@@ -8,7 +8,7 @@ class BodyJson {
 
   Future <BodyParts> bodyData() async {
     var url = Uri.parse(
-        'http://miracocopepsi.com/admin/mayur/coc/office/janvi/kidspreschool/json/bodyparts.json');
+        'https://devignit.com/kidspreschool/json/bodyparts.json');
     var response = await http.get(url);
     print('Response status: ${response.statusCode}');
     print('Response body: ${response.body}');

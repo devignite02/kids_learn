@@ -1,0 +1,43 @@
+﻿{
+  "data": {
+    "backgroundimage": "https://devignit.com/kidspreschool/img/shapebg.jpg",
+    "shapes": [
+      {
+        "image": "https://devignit.com/kidspreschool/img/Circle.jpg",
+        "shapename": "Circle"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/square.png",
+        "shapename": "Square"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/Octagon.png",
+        "shapename": "Octagon"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/Hexagon.jpg",
+        "shapename": "Hexagon"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/Triangle.png",
+        "shapename": "Triangle"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/Pentagon.png",
+        "shapename": "Pentagon"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/Ellipse.png",
+        "shapename": "Ellipse"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/Star.png",
+        "shapename": "Star"
+      },
+      {
+        "image": "https://devignit.com/kidspreschool/img/rectangle.png",
+        "shapename": "Rectangle"
+      }
+    ]
+  }
+}

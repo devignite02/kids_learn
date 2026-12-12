@@ -1,0 +1,64 @@
+﻿{
+  "data": {
+    "backgroundimage": "https://devignit.com/kidspreschool/img/Numbersbg",
+    "Bodyparts": [
+      {
+        "title": "",
+        "bodyimage": "https://devignit.com/kidspreschool/img/bodyparts.png"
+      },
+     
+      {
+        "title": "Eye",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Eye.png"
+      },
+      {
+        "title": "Nose",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Nose.png"
+      },
+      {
+        "title": "Ear",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Ear.png"
+      },
+      {
+        "title": "Lip",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Lip.png"
+      },
+      {
+        "title": "Teeth",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Teeth.png"
+      },
+      {
+        "title": "Chin",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Chin.png"
+      },
+      {
+        "title": "Eye brow",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Eye brow.png"
+      },
+      {
+        "title": "Hair",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Hair.png"
+      },
+      {
+        "title": "Fingers",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Fingers.png"
+      },
+      {
+        "title": "Hand",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Hand.png"
+      },
+      {
+        "title": "Foot",
+        "bodyimage": "https://devignit.com/kidspreschool/img/Foot.png"
+      },
+       {
+        "title": "Leg",
+        "bodyimage": "https://devignit.com/kidspreschool/img/leg.png"
+      },
+       {
+        "title": "Arm",
+        "bodyimage": "https://devignit.com/kidspreschool/img/arm.png"
+      }
+    ]
+  }
+}
