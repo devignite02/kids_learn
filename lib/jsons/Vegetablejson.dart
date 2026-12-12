@@ -1,27 +1,25 @@
 ﻿
-import 'dart:convert';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:http/http.dart' as http;
+import 'package:flutter/widgets.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
+class Vegetablejson {
+  final BuildContext context;
+  Vegetablejson(this.context);
 
-class Vegetablejson{
-  Vegetablejson(BuildContext context);
-
-
-
-  Future <Vegetable> vegetableData() async {
-    var url = Uri.parse(
-        'https://devignit.com/kidspreschool/json/vagetable.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var vegejson = jsonDecode(response.body);
-    Vegetable vegetablelist = Vegetable.fromJson(vegejson);
+  Future<Vegetable> vegetableData() async {
+    final vegejson = await fetchCachedJson(
+      'cache_vegetable_json',
+      'https://devignit.com/kidspreschool/json/vagetable.json',
+    );
+    final vegetablelist = Vegetable.fromJson(vegejson);
+    if (context.mounted && vegetablelist.data != null) {
+      precacheCategoryImages(context, [
+        vegetablelist.data!.backgroundimage,
+        ...?vegetablelist.data!.vAGETABLES?.map((e) => e.vegetableimage),
+      ]);
+    }
     return vegetablelist;
   }
-
-
 }
 class Vegetable {
   Data? data;

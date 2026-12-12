@@ -1,25 +1,26 @@
-﻿import 'dart:convert';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:http/http.dart' as http;
+﻿import 'package:flutter/widgets.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
-class Numberjson{
+class Numberjson {
   static var aplhabetdata;
+  final BuildContext context;
 
-  Numberjson(BuildContext context);
-
+  Numberjson(this.context);
 
   Future<Numbers> number() async {
-    var url = Uri.parse(
-        'https://devignit.com/kidspreschool/json/numbers.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var shapejson = jsonDecode(response.body);
-    Numbers numbers = Numbers.fromJson(shapejson);
+    final shapejson = await fetchCachedJson(
+      'cache_numbers_json',
+      'https://devignit.com/kidspreschool/json/numbers.json',
+    );
+    final numbers = Numbers.fromJson(shapejson);
+    if (context.mounted && numbers.data != null) {
+      precacheCategoryImages(context, [
+        numbers.data!.backgroundimage,
+        ...?numbers.data!.number?.map((e) => e.numberimage),
+      ]);
+    }
     return numbers;
   }
-
 }
 class Numbers {
   Data? data;

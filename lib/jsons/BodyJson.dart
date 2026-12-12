@@ -1,20 +1,22 @@
-﻿import 'dart:convert';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:http/http.dart' as http;
+﻿import 'package:flutter/widgets.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
 class BodyJson {
+  final BuildContext context;
+  BodyJson(this.context);
 
-  BodyJson(BuildContext context);
-
-  Future <BodyParts> bodyData() async {
-    var url = Uri.parse(
-        'https://devignit.com/kidspreschool/json/bodyparts.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var bodyjson = jsonDecode(response.body);
-    BodyParts bodypatslist = BodyParts.fromJson(bodyjson);
+  Future<BodyParts> bodyData() async {
+    final bodyjson = await fetchCachedJson(
+      'cache_bodyparts_json',
+      'https://devignit.com/kidspreschool/json/bodyparts.json',
+    );
+    final bodypatslist = BodyParts.fromJson(bodyjson);
+    if (context.mounted && bodypatslist.data != null) {
+      precacheCategoryImages(context, [
+        bodypatslist.data!.backgroundimage,
+        ...?bodypatslist.data!.bodyparts?.map((e) => e.bodyimage),
+      ]);
+    }
     return bodypatslist;
   }
 }

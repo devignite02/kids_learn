@@ -1,21 +1,22 @@
-﻿import 'dart:convert';
-
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:http/http.dart' as http;
+﻿import 'package:flutter/widgets.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
 class Alphabetsjson {
-
-  Alphabetsjson(BuildContext context);
+  final BuildContext context;
+  Alphabetsjson(this.context);
 
   Future<Alphabets> aplhabet() async {
-    var url = Uri.parse(
-        'https://devignit.com/kidspreschool/json/alphabets.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var shapejson = jsonDecode(response.body);
-    Alphabets alphabets = Alphabets.fromJson(shapejson);
+    final shapejson = await fetchCachedJson(
+      'cache_alphabets_json',
+      'https://devignit.com/kidspreschool/json/alphabets.json',
+    );
+    final alphabets = Alphabets.fromJson(shapejson);
+    if (context.mounted && alphabets.data != null) {
+      precacheCategoryImages(context, [
+        alphabets.data!.backgroundimage,
+        ...?alphabets.data!.alphabet?.expand((e) => [e.aplphabetimage, e.image]),
+      ]);
+    }
     return alphabets;
   }
 }

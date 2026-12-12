@@ -1,25 +1,24 @@
-﻿import 'dart:convert';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:http/http.dart' as http;
+﻿import 'package:flutter/widgets.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
+class Colorsjson {
+  final BuildContext context;
+  Colorsjson(this.context);
 
-class Colorsjson{
-  Colorsjson(BuildContext context);
-
-
-  Future <Colorsdata> colorData() async {
-    var url = Uri.parse(
-        'https://devignit.com/kidspreschool/json/colors.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var colorjson = jsonDecode(response.body);
-    Colorsdata colorlist = Colorsdata.fromJson(colorjson);
+  Future<Colorsdata> colorData() async {
+    final colorjson = await fetchCachedJson(
+      'cache_colors_json',
+      'https://devignit.com/kidspreschool/json/colors.json',
+    );
+    final colorlist = Colorsdata.fromJson(colorjson);
+    if (context.mounted && colorlist.data != null) {
+      precacheCategoryImages(context, [
+        colorlist.data!.backgroundimage,
+        ...?colorlist.data!.colors?.map((e) => e.colorimage),
+      ]);
+    }
     return colorlist;
   }
-
-
 }
 
 class Colorsdata {

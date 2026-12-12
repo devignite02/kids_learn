@@ -1,25 +1,24 @@
-﻿import 'dart:convert';
+﻿import 'package:flutter/widgets.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:http/http.dart' as http;
+class Fruitsjson {
+  final BuildContext context;
+  Fruitsjson(this.context);
 
-
-class Fruitsjson{
-  Fruitsjson(BuildContext context);
-
-  Future <Fruit> fruitData() async {
-    var url = Uri.parse(
-        'https://devignit.com/kidspreschool/json/fruits.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var fruitjson = jsonDecode(response.body);
-    Fruit friutlist = Fruit.fromJson(fruitjson);
+  Future<Fruit> fruitData() async {
+    final fruitjson = await fetchCachedJson(
+      'cache_fruits_json',
+      'https://devignit.com/kidspreschool/json/fruits.json',
+    );
+    final friutlist = Fruit.fromJson(fruitjson);
+    if (context.mounted && friutlist.data != null) {
+      precacheCategoryImages(context, [
+        friutlist.data!.backgroundimage,
+        ...?friutlist.data!.fruits?.map((e) => e.fruitimage),
+      ]);
+    }
     return friutlist;
   }
-
-
 }
 class Fruit {
   Data? data;

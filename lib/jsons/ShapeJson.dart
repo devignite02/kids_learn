@@ -1,21 +1,22 @@
-﻿import 'dart:convert';
+﻿import 'package:flutter/material.dart';
+import 'package:kids_learn/jsons/json_cache_helper.dart';
 
-import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
+class ShapeJson {
+  final BuildContext context;
+  ShapeJson(this.context);
 
-class ShapeJson{
-
-  ShapeJson(BuildContext context);
-
-  Future<Shape>shapeData() async {
-    var url =
-    Uri.parse('https://devignit.com/kidspreschool/json/shape.json');
-    var response = await http.get(url);
-    print('Response status: ${response.statusCode}');
-    print('Response body: ${response.body}');
-
-    var shapejson = jsonDecode(response.body);
-    Shape shapedatalist = Shape.fromJson(shapejson);
+  Future<Shape> shapeData() async {
+    final shapejson = await fetchCachedJson(
+      'cache_shape_json',
+      'https://devignit.com/kidspreschool/json/shape.json',
+    );
+    final shapedatalist = Shape.fromJson(shapejson);
+    if (context.mounted && shapedatalist.data != null) {
+      precacheCategoryImages(context, [
+        shapedatalist.data!.backgroundimage,
+        ...?shapedatalist.data!.shapes?.map((e) => e.image),
+      ]);
+    }
     return shapedatalist;
   }
 }
