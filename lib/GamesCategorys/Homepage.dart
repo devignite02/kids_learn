@@ -13,6 +13,10 @@ import 'package:kids_learn/Screens/Vegetable/Vegetablepage.dart';
 import 'package:kids_learn/Screens/bodyparts/BodypartsPage.dart';
 import 'package:kids_learn/main.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+const String _playStoreUrl =
+    'https://play.google.com/store/apps/details?id=com.example.kids_learn';
 
 final player = AudioPlayer();
 
@@ -90,6 +94,82 @@ class _GamesCategoryPageState extends State<GamesCategoryPage> {
     }
   }
 
+  Future<void> _openPlayStore() async {
+    final uri = Uri.parse(_playStoreUrl);
+    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open Play Store.')),
+      );
+    }
+  }
+
+  void _showPrivacyPolicyDialog() {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          title: Text(
+            'Privacy Policy',
+            style: GoogleFonts.tillana(
+              color: const Color(0xff331D2C),
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          content: const SingleChildScrollView(
+            child: Text(
+              'Kids Learn is a child-friendly educational app.\n\n'
+              '• We do not collect, store, or share any personal information from children or parents.\n'
+              '• Internet access is used only to load learning categories, images, and audio content.\n'
+              '• Sound preferences and cached learning content are stored locally on your device only.\n\n'
+              'By using this app, you agree to this Privacy Policy.',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Close'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildSettingsItem({
+    required IconData icon,
+    required String label,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 6.sp),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: const Color(0xffEA1179), size: 22.sp),
+            SizedBox(width: 10.sp),
+            AutoSizeText(
+              label,
+              style: GoogleFonts.tillana(
+                letterSpacing: 1.sp,
+                textStyle: Theme.of(context).textTheme.bodyLarge,
+                color: const Color(0xff331D2C),
+                fontSize: 22.sp,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -118,86 +198,81 @@ class _GamesCategoryPageState extends State<GamesCategoryPage> {
                     child: GestureDetector(
                       onTap: () {
                         showGeneralDialog(
-                          barrierLabel: "Label",
+                          barrierLabel: "Settings",
                           barrierDismissible: true,
-                          barrierColor: Colors.transparent.withOpacity(0.8),
-                          transitionDuration: const Duration(milliseconds: 700),
+                          barrierColor: Colors.black.withValues(alpha: 0.6),
+                          transitionDuration: const Duration(milliseconds: 500),
                           context: context,
-                          pageBuilder: (context, anim1, anim2) {
-                            return Container(
+                          pageBuilder: (dialogContext, anim1, anim2) {
+                            return Material(
+                              color: Colors.transparent,
+                              child: Container(
                                 margin: EdgeInsets.only(
                                     top: 20.sp, left: 30.sp, right: 30.sp),
+                                padding: EdgeInsets.all(16.sp),
                                 decoration: BoxDecoration(
-                                  color: Colors.white70,
+                                  color: Colors.white.withValues(alpha: 0.92),
                                   borderRadius: BorderRadius.only(
                                       topLeft: Radius.circular(20.sp),
                                       topRight: Radius.circular(20.sp)),
                                 ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
+                                child: Stack(
                                   children: [
-                                    GestureDetector(
-                                        onTap: () {},
-                                        child: AutoSizeText(
-                                          "Privacy policy",
-                                          style: GoogleFonts.tillana(
-                                            letterSpacing: 1.sp,
-                                            textStyle: Theme.of(context)
-                                                .textTheme
-                                                .bodyLarge,
-                                            color: const Color(0xff331D2C),
-                                            fontSize: 22.sp,
-                                            fontWeight: FontWeight.w800,
+                                    Align(
+                                      alignment: Alignment.topRight,
+                                      child: IconButton(
+                                        icon: const Icon(
+                                          Icons.close,
+                                          color: Color(0xff331D2C),
+                                        ),
+                                        onPressed: () =>
+                                            Navigator.of(dialogContext).pop(),
+                                      ),
+                                    ),
+                                    Center(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          _buildSettingsItem(
+                                            icon: Icons.privacy_tip_outlined,
+                                            label: "Privacy Policy",
+                                            onTap: () {
+                                              Navigator.of(dialogContext).pop();
+                                              _showPrivacyPolicyDialog();
+                                            },
                                           ),
-                                        )),
-                                    GestureDetector(
-                                        onTap: () {},
-                                        child: AutoSizeText(
-                                          "Rate Us ",
-                                          style: GoogleFonts.tillana(
-                                            letterSpacing: 1.sp,
-                                            textStyle: Theme.of(context)
-                                                .textTheme
-                                                .bodyLarge,
-                                            color: const Color(0xff331D2C),
-                                            fontSize: 22.sp,
-                                            fontWeight: FontWeight.w800,
+                                          SizedBox(height: 12.sp),
+                                          _buildSettingsItem(
+                                            icon: Icons.star_rate_rounded,
+                                            label: "Rate Us",
+                                            onTap: () {
+                                              Navigator.of(dialogContext).pop();
+                                              _openPlayStore();
+                                            },
                                           ),
-                                        )),
-                                    GestureDetector(
-                                        onTap: () {},
-                                        child: AutoSizeText(
-                                          "Contacts",
-                                          style: GoogleFonts.tillana(
-                                            letterSpacing: 1.sp,
-                                            textStyle: Theme.of(context)
-                                                .textTheme
-                                                .bodyLarge,
-                                            color: const Color(0xff331D2C),
-                                            fontSize: 22.sp,
-                                            fontWeight: FontWeight.w800,
+                                          SizedBox(height: 12.sp),
+                                          _buildSettingsItem(
+                                            icon: Icons.share_rounded,
+                                            label: "Share",
+                                            onTap: () {
+                                              Navigator.of(dialogContext).pop();
+                                              SharePlus.instance.share(
+                                                ShareParams(
+                                                  text:
+                                                      'Check out Kids Learn! $_playStoreUrl',
+                                                ),
+                                              );
+                                            },
                                           ),
-                                        )),
-                                    GestureDetector(
-                                        onTap: () {
-                                          Share.share('');
-                                        },
-                                        child: AutoSizeText(
-                                          "Share",
-                                          style: GoogleFonts.tillana(
-                                            letterSpacing: 1.sp,
-                                            textStyle: Theme.of(context)
-                                                .textTheme
-                                                .bodyLarge,
-                                            color: const Color(0xff331D2C),
-                                            fontSize: 22.sp,
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                        )),
+                                        ],
+                                      ),
+                                    ),
                                   ],
-                                ));
+                                ),
+                              ),
+                            );
                           },
                           transitionBuilder: (context, anim1, anim2, child) {
                             return SlideTransition(
