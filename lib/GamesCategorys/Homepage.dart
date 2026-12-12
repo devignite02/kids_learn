@@ -148,19 +148,19 @@ class _GamesCategoryPageState extends State<GamesCategoryPage> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.sp, vertical: 6.sp),
+        padding: EdgeInsets.symmetric(horizontal: 14.sp, vertical: 4.sp),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: const Color(0xffEA1179), size: 22.sp),
-            SizedBox(width: 10.sp),
+            Icon(icon, color: const Color(0xffEA1179), size: 20.sp),
+            SizedBox(width: 8.sp),
             AutoSizeText(
               label,
               style: GoogleFonts.tillana(
                 letterSpacing: 1.sp,
                 textStyle: Theme.of(context).textTheme.bodyLarge,
                 color: const Color(0xff331D2C),
-                fontSize: 22.sp,
+                fontSize: 18.sp,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -230,43 +230,48 @@ class _GamesCategoryPageState extends State<GamesCategoryPage> {
                                       ),
                                     ),
                                     Center(
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          _buildSettingsItem(
-                                            icon: Icons.privacy_tip_outlined,
-                                            label: "Privacy Policy",
-                                            onTap: () {
-                                              Navigator.of(dialogContext).pop();
-                                              _showPrivacyPolicyDialog();
-                                            },
-                                          ),
-                                          SizedBox(height: 12.sp),
-                                          _buildSettingsItem(
-                                            icon: Icons.star_rate_rounded,
-                                            label: "Rate Us",
-                                            onTap: () {
-                                              Navigator.of(dialogContext).pop();
-                                              _openPlayStore();
-                                            },
-                                          ),
-                                          SizedBox(height: 12.sp),
-                                          _buildSettingsItem(
-                                            icon: Icons.share_rounded,
-                                            label: "Share",
-                                            onTap: () {
-                                              Navigator.of(dialogContext).pop();
-                                              SharePlus.instance.share(
-                                                ShareParams(
-                                                  text:
-                                                      'Check out Kids Learn! $_playStoreUrl',
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ],
+                                      child: SingleChildScrollView(
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            _buildSettingsItem(
+                                              icon: Icons.privacy_tip_outlined,
+                                              label: "Privacy Policy",
+                                              onTap: () {
+                                                Navigator.of(dialogContext)
+                                                    .pop();
+                                                _showPrivacyPolicyDialog();
+                                              },
+                                            ),
+                                            SizedBox(height: 6.sp),
+                                            _buildSettingsItem(
+                                              icon: Icons.star_rate_rounded,
+                                              label: "Rate Us",
+                                              onTap: () {
+                                                Navigator.of(dialogContext)
+                                                    .pop();
+                                                _openPlayStore();
+                                              },
+                                            ),
+                                            SizedBox(height: 6.sp),
+                                            _buildSettingsItem(
+                                              icon: Icons.share_rounded,
+                                              label: "Share",
+                                              onTap: () {
+                                                Navigator.of(dialogContext)
+                                                    .pop();
+                                                SharePlus.instance.share(
+                                                  ShareParams(
+                                                    text:
+                                                        'Check out Kids Learn! $_playStoreUrl',
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ],
