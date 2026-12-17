@@ -16,7 +16,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 const String _playStoreUrl =
-    'https://play.google.com/store/apps/details?id=com.example.kids_learn';
+    'https://play.google.com/store/apps/details?id=com.devignit.kidslearn';
 
 final player = AudioPlayer();
 

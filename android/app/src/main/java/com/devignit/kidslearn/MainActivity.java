@@ -1,4 +1,4 @@
-package com.example.kids_learn;
+package com.devignit.kidslearn;
 
 import io.flutter.embedding.android.FlutterActivity;
 

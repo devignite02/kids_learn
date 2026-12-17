@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:kids_learn/jsons/json_cache_helper.dart';
 
 class ShapeJson {
